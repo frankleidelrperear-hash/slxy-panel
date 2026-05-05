@@ -14,10 +14,12 @@ jobs:
       - name: Install dependencies
         run: |
           pip install --upgrade pip
-          pip install buildozer cython git+https://github.com/kivy/kivy.git
+          pip install buildozer cython kivy
 
       - name: Build with Buildozer
-        run: yes y | buildozer android debug
+        run: |
+          # Esto acepta las licencias de Android automáticamente
+          yes y | buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
